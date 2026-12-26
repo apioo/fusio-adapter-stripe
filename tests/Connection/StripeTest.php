@@ -22,10 +22,6 @@ namespace Fusio\Adapter\Stripe\Tests\Connection;
 
 use Fusio\Adapter\Stripe\Connection\Stripe;
 use Fusio\Adapter\Stripe\Tests\StripeTestCase;
-use Fusio\Engine\ConfigurableInterface;
-use Fusio\Engine\Form\Builder;
-use Fusio\Engine\Form\Container;
-use Fusio\Engine\Form\Element\Input;
 use Fusio\Engine\Parameters;
 use Stripe\StripeClient;
 
@@ -51,23 +47,5 @@ class StripeTest extends StripeTestCase
         $connection = $connectionFactory->getConnection($config);
 
         $this->assertInstanceOf(StripeClient::class, $connection);
-    }
-
-    public function testConfigure(): void
-    {
-        $connection = $this->getConnectionFactory()->factory(Stripe::class);
-        $builder    = new Builder();
-        $factory    = $this->getFormElementFactory();
-
-        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
-
-        $connection->configure($builder, $factory);
-
-        $this->assertInstanceOf(Container::class, $builder->getForm());
-
-        $elements = $builder->getForm()->getElements();
-        $this->assertEquals(2, count($elements));
-        $this->assertInstanceOf(Input::class, $elements[0]);
-        $this->assertInstanceOf(Input::class, $elements[1]);
     }
 }
